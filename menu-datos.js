@@ -24,8 +24,7 @@ window.MENU = [
    { "n": "Mini nuggets", "d": "De pescado o de pollo", "p": 1500 },
    { "n": "Mini nachos", "d": "De carne o de pollo", "p": 1500 },
    { "n": "Palitos de queso", "d": "3 unidades", "p": 1500 },
-   { "n": "Patacones con frijoles molidos", "p": 1500 },
-   { "n": "Puntas de lomo", "p": 1500 }
+   { "n": "Patacones con frijoles molidos", "p": 1500 }
   ]
  },
  {
@@ -47,8 +46,9 @@ window.MENU = [
    { "n": "Palitos de queso", "p": 3000 },
    { "n": "Ensalada", "p": 2000 },
    { "n": "Taquitos mexicanos", "p": 2000 },
-// TODO-DUEÑO: confirmar el precio de la torta de huevo (₡1.000 se lee mal en la foto).
-   { "n": "Torta de huevo", "p": 1000, "verificar": true }
+   { "n": "Torta de huevo", "p": 2000 },
+   { "n": "Puntas de lomo", "p": 2000 },
+   { "n": "Chifrijolito", "p": 2000 }
   ]
  },
  {
@@ -59,8 +59,7 @@ window.MENU = [
   "items": [
    { "n": "Empanadas colombianas", "p": 5000, "sizes": [ { "l": "5 unid.", "p": 5000 }, { "l": "10 unid.", "p": 10000 } ], "tags": ["compartir"] },
    { "n": "Chifrijo", "p": 4000 },
-// TODO-DUEÑO: confirmar los precios del chifrijolito (₡2.000) y de las fajitas de carne o pollo (₡3.500).
-   { "n": "Chifrijolito", "p": 2000, "verificar": true },
+// TODO-DUEÑO: confirmar el precio de las fajitas de carne o pollo (₡3.500).
    { "n": "Fajitas de carne o pollo", "p": 3500, "verificar": true },
    { "n": "Fajitas mixtas", "p": 4000 },
    { "n": "Frijoles tiernos", "p": 3000 },
@@ -81,8 +80,7 @@ window.MENU = [
   "note": "Los sabores de siempre.",
   "items": [
    { "n": "Casado", "p": 2500, "sizes": [ { "l": "Pequeño", "p": 2500 }, { "l": "Grande", "p": 3500 } ] },
-// TODO-DUEÑO: precio de la bandeja paisa.
-   { "n": "Bandeja paisa", "p": null }
+   { "n": "Bandeja paisa", "p": 7000 }
   ]
  },
  {
@@ -108,9 +106,10 @@ window.MENU = [
    { "n": "Sopa negra", "p": 3000 },
    { "n": "Sopa de pollo", "p": 3000 },
    { "n": "Sopa de carne", "p": 3000 },
-   { "n": "Sopa azteca", "p": 3500 },
+   { "n": "Sopa azteca", "p": 4500 },
    { "n": "Sopa de mariscos en agua", "p": 4000 },
-   { "n": "Sopa de mariscos en leche", "p": 4500 }
+   { "n": "Sopa de mariscos en leche", "p": 4500 },
+   { "n": "Sustancia en vaso", "p": 2000 }
   ]
  },
  {

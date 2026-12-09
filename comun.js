@@ -103,7 +103,8 @@
      El bombillo (#bulb) cambia entre clara y oscura; #look (pie de la portada) permite volver a «Automática». */
   const KEY = 'maracaibo-apariencia';
   const sysDark = matchMedia('(prefers-color-scheme: dark)');
-  const current = () => root.dataset.theme || (sysDark.matches ? 'dark' : 'light');
+  // Clara por defecto; «auto» sigue al sistema.
+  const current = () => { const t = root.dataset.theme; return t === 'dark' || t === 'light' ? t : t === 'auto' && sysDark.matches ? 'dark' : 'light'; };
   const initTheme = () => {
     const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
     const base = metas.map(m => m.content);
@@ -117,13 +118,13 @@
       bulb.title = lit ? 'Apariencia oscura' : 'Apariencia clara';
     };
     const apply = (v, save) => {
-      if (v === 'auto') delete root.dataset.theme; else root.dataset.theme = v;
+      root.dataset.theme = v;
       metas.forEach((m, i) => { m.content = v === 'auto' ? base[i] : (v === 'dark' ? '#0c0d0a' : '#f3f1e9'); });
       looks.forEach(o => { const on = o.dataset.look === v; o.setAttribute('aria-checked', String(on)); o.tabIndex = on ? 0 : -1; });
       paint();
-      if (save) { try { v === 'auto' ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, v); } catch (e) { /* sin almacenamiento */ } }
+      if (save) { try { v === 'light' ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, v); } catch (e) { /* sin almacenamiento */ } }
     };
-    apply(root.dataset.theme || 'auto', false);
+    apply(root.dataset.theme || 'light', false);
     sysDark.addEventListener?.('change', paint);
     bulb?.addEventListener('click', () => apply(current() === 'light' ? 'dark' : 'light', true));
     looks.forEach(o => o.addEventListener('click', () => apply(o.dataset.look, true)));

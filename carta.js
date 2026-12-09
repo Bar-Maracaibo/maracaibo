@@ -55,7 +55,7 @@ window.MCB.ready.then(() => {
     const min = catFrom(cat);
     return `<section class="cat" id="${cat.id}" aria-labelledby="t-${cat.id}">
       <div class="frame cat-grid${cat.img ? '' : ' no-photo'}">
-        ${cat.img ? `<figure class="cat-photo">${window.MCB.pic(cat.img, '(max-width: 900px) 100vw, 480px', '', ' loading="lazy" decoding="async"')}</figure>` : ''}
+        ${cat.img ? `<figure class="cat-photo">${window.MCB.pic(cat.img, '(max-width: 900px) 100vw, 580px', '', ' loading="lazy" decoding="async"')}</figure>` : ''}
         <div>
           <header class="cat-head">
             <p class="kicker">${count(cat.items.length)}${min != null ? ` · desde ${money(min)}` : ''}</p>

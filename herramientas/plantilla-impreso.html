@@ -13,23 +13,25 @@
 @font-face{font-family:ISerif;font-style:italic;src:url(../fuentes/instrument-serif-italic-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @page{size:A4;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--noche:#0e0f0c;--hueso:#f2efe6;--gris:#a29f93;--musgo:#a9bd7f;--musgo-o:#4c5f2e;--linea:rgba(242,239,230,.16)}
+/* Papel claro, como la carta de La Gallera (pedido de los dueños). Los nombres se quedan: --noche = fondo del papel,
+   --hueso = tinta. Musgo oscuro de la web clara (#4c5f2e) para que se lea sobre el crema. */
+:root{--noche:#f6f2e7;--hueso:#171913;--gris:#5a5c50;--musgo:#4c5f2e;--musgo-o:#4c5f2e;--linea:rgba(23,25,19,.18)}
 body{background:#55534d;font-family:Arch,sans-serif;color:var(--hueso)}
 .page{width:210mm;height:297mm;position:relative;overflow:hidden;margin:0 auto 20px;page-break-after:always;
- background:radial-gradient(120% 80% at 50% 0%,#1a1c17 0%,var(--noche) 60%);}
-/* textura de pizarra */
-.page:before{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:screen;pointer-events:none;
+ background:radial-gradient(120% 80% at 50% 0%,#fcfaf4 0%,var(--noche) 60%);}
+/* textura de pizarra: apagada en el papel claro */
+.page:before{content:"";position:absolute;inset:0;opacity:0;mix-blend-mode:screen;pointer-events:none;
  background-image:url(textura-pizarra.png)}
 @media print{body{background:none}.page{margin:0}}
 /* marco doble */
 .frame{position:absolute;inset:7mm;border:.25mm solid var(--musgo)}
-.frame:after{content:"";position:absolute;inset:1.6mm;border:.2mm solid rgba(169,189,127,.45)}
+.frame:after{content:"";position:absolute;inset:1.6mm;border:.2mm solid rgba(76,95,46,.4)}
 .corner{position:absolute;width:14mm;height:14mm;color:var(--musgo)}
 .corner svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.3}
 .c1{top:5mm;left:5mm}.c2{top:5mm;right:5mm;transform:scaleX(-1)}.c3{bottom:5mm;left:5mm;transform:scaleY(-1)}.c4{bottom:5mm;right:5mm;transform:scale(-1,-1)}
 .inner{position:absolute;inset:14mm 16mm;display:flex;flex-direction:column}
 /* dibujos de línea */
-.doodle{position:absolute;color:var(--hueso);opacity:.13;pointer-events:none}
+.doodle{position:absolute;color:var(--musgo);opacity:.16;pointer-events:none}
 .doodle svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 /* cabecera */
 .head{text-align:center;position:relative}
@@ -47,13 +49,13 @@ body{background:#55534d;font-family:Arch,sans-serif;color:var(--hueso)}
 .sec{break-inside:avoid;margin-bottom:5.5mm}
 .sec-h{display:flex;align-items:center;gap:3mm}
 .sec-h h2{font:400 15pt/1 ISerif;letter-spacing:.16em;text-transform:uppercase}
-.sec-h .tag{margin-left:auto;font:700 7pt/1 Arch;letter-spacing:.08em;color:var(--noche);background:var(--musgo);padding:1.3mm 2.4mm}
+.sec-h .tag{margin-left:auto;font:700 7pt/1 Arch;letter-spacing:.08em;color:#fff;background:var(--musgo);padding:1.3mm 2.4mm}
 .sec-u{width:16mm;height:.35mm;background:var(--musgo);margin:2mm 0 1.6mm}
 .sec-n{font:italic 400 10pt/1.2 ISerif;color:var(--gris);margin-bottom:1mm}
 .it{display:flex;align-items:baseline;gap:1.6mm;font-size:8.9pt;line-height:1.25;padding:.9mm 0;text-transform:uppercase;letter-spacing:.03em}
 .it .nm{max-width:64mm}
 .it .nm.wrap{white-space:normal}
-.it .ld{flex:1;border-bottom:.35mm dotted rgba(242,239,230,.45);transform:translateY(-.9mm);min-width:4mm}
+.it .ld{flex:1;border-bottom:.35mm dotted rgba(23,25,19,.4);transform:translateY(-.9mm);min-width:4mm}
 .it .p{font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
 .it .p .c{color:var(--musgo);margin-right:.6mm}
 .d{display:block;font:italic 400 9pt/1.15 ISerif;color:var(--gris);text-transform:none;letter-spacing:0;margin:-0.4mm 0 .6mm}
@@ -72,7 +74,7 @@ body{background:#55534d;font-family:Arch,sans-serif;color:var(--hueso)}
 .bar .art{height:40mm;color:var(--hueso)}
 .bar .art svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
 .promo{border:.3mm solid var(--musgo);padding:3.5mm;text-align:center;position:relative}
-.promo:after{content:"";position:absolute;inset:1mm;border:.2mm solid rgba(169,189,127,.4)}
+.promo:after{content:"";position:absolute;inset:1mm;border:.2mm solid rgba(76,95,46,.35)}
 .promo .k{font:600 7pt/1 Arch;letter-spacing:.32em;color:var(--musgo)}
 .promo b{display:block;font:400 26pt/1 ISerif;margin:2mm 0 1mm}
 .promo span{font:italic 400 10pt/1 ISerif;color:var(--gris)}
@@ -82,7 +84,7 @@ body{background:#55534d;font-family:Arch,sans-serif;color:var(--hueso)}
 .barbox .art svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
 .barbox .promo{margin-top:4mm}
 .qr{display:flex;align-items:center;gap:3mm}
-.qr img{width:19mm;height:19mm;background:var(--hueso);padding:1.2mm}
+.qr img{width:19mm;height:19mm;background:#fff;padding:1.2mm}
 .qr b{display:block;font:400 12pt/1.05 ISerif;max-width:28mm}
 .qr span{display:block;font-size:7pt;color:var(--gris);margin-top:1.2mm;line-height:1.35;max-width:27mm}
 .foot .end{margin-left:auto;text-align:right}
@@ -115,8 +117,8 @@ body{background:#55534d;font-family:Arch,sans-serif;color:var(--hueso)}
 .pgnum span{background:var(--noche);padding:0 3mm}
 .favs .ph{height:52mm}
 .reserve{display:flex;align-items:center;gap:5mm;border:.3mm solid var(--musgo);padding:4mm 5mm;margin-top:auto;position:relative}
-.reserve:after{content:"";position:absolute;inset:1mm;border:.2mm solid rgba(169,189,127,.4);pointer-events:none}
-.reserve img{width:22mm;height:22mm;background:var(--hueso);padding:1.3mm}
+.reserve:after{content:"";position:absolute;inset:1mm;border:.2mm solid rgba(76,95,46,.35);pointer-events:none}
+.reserve img{width:22mm;height:22mm;background:#fff;padding:1.3mm}
 .reserve b{display:block;font:400 18pt/1 ISerif}
 .reserve span{display:block;font-size:8pt;color:var(--gris);margin-top:1.5mm;line-height:1.4}
 .reserve .end{margin-left:auto;text-align:right;font-size:8pt;color:var(--gris);line-height:1.6}
@@ -246,12 +248,12 @@ function sec(id,{tag,noPrice,note,photo}={}){
   return `${photo?`<figure class="ph sidephoto"><i style="background-image:url(../img/${photo}-800.jpg)"></i></figure>`:''}<div class="sec"><div class="sec-h"><h2>${esc(c.title)}</h2>${tag?`<span class="tag">${tag}</span>`:''}</div><div class="sec-u"></div>${nt?`<div class="sec-n">${esc(nt)}</div>`:''}${c.items.map(i=>rows(i,noPrice)).join('')}</div>`;
 }
 const photo=(img,h)=>`<figure class="ph ph-sec" ${h?`style="height:${h}mm"`:''}><i style="background-image:url(../img/${img}-800.jpg)"></i></figure>`;
-p2a.innerHTML=photo('patacones_frijol',66)+sec('boquitas',{tag:'₡1.500 C/U',noPrice:true,note:'Para picar mientras empieza el partido.'})+sec('pollo');
-p2b.innerHTML=photo('fb_alitas',66)+sec('gusticos');
-p3a.innerHTML=photo('chifrijo')+sec('fuertes')+sec('casados');
-p3b.innerHTML=photo('arroz_camarones')+sec('arroces')+sec('sopas')+sec('cortes');
-p4a.innerHTML=photo('bistec_encebollado',32)+sec('carne');
-p4b.innerHTML=photo('ceviche',32)+sec('mariscos');
+p2a.innerHTML=photo('patacones_frijol',74)+sec('boquitas',{tag:'₡1.500 C/U',noPrice:true,note:'Para picar mientras empieza el partido.'})+sec('pollo');
+p2b.innerHTML=photo('fb_alitas',74)+sec('gusticos');
+p3a.innerHTML=photo('chifrijo',43)+sec('fuertes')+sec('casados');
+p3b.innerHTML=photo('arroz_camarones',43)+sec('arroces')+sec('sopas')+sec('cortes');
+p4a.innerHTML=photo('bistec_encebollado',42)+sec('carne');
+p4b.innerHTML=photo('ceviche',42)+sec('mariscos');
 document.getElementById('p4bar').innerHTML=`<div class="barbox barrow"><div class="art"><svg viewBox="0 0 120 90"><use href="#jarra" x="0" y="8" width="60" height="80"/><use href="#botella" x="62" y="0" width="30" height="90"/><use href="#copa" x="88" y="20" width="32" height="68"/></svg></div><div class="sec" style="margin:0"><div class="sec-h"><h2>En la barra</h2></div><div class="sec-u"></div>${rows(M.bebidas.items[0])}</div><div class="promo"><div class="k">CHILIGUARO</div><b>2 × ₡1.500</b><span>o ₡800 cada uno</span></div><div class="sec" style="margin:4mm 0 0"><div class="sec-h"><h2>Adicionales</h2></div><div class="sec-u"></div><div class="it"><span class="nm">Adicional</span><span class="ld"></span><span class="p"><span class="c">₡</span>500</span></div><div class="it"><span class="nm">Guacamole</span><span class="ld"></span><span class="p"><span class="c">₡</span>1.000</span></div></div></div>`;
 
 /* ---------- modo: a4, imprenta o a3 ---------- */

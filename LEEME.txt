@@ -5,7 +5,7 @@ QUÉ ES CADA ARCHIVO
 Datos (lo único que hay que tocar para cambiar contenido)
 - config.js: datos del negocio. WhatsApp, teléfono, dirección, horario, nota de precios, Facebook, Instagram,
   calificación de Google, enlace de la hoja de Google y partidos. Lo que quede vacío no se muestra en la página.
-- menu-datos.js: LA CARTA, transcrita de la carta física del bar: 11 apartados con 75 platos, más «Adicionales»,
+- menu-datos.js: LA CARTA, transcrita de la carta física del bar: 11 apartados con 76 platos, más «Adicionales»,
   que se muestra como una nota al final (web y PDF). La usan la página principal, la carta digital, el PDF y los
   datos para Google.
 
@@ -95,7 +95,7 @@ Desde esta carpeta, con Python 3 y Pillow 11 o más nuevo (y reportlab para el P
 Instalar lo necesario una vez:  pip install pillow reportlab
 
 MENÚ IMPRESO
-Cuatro páginas A4 en negro pizarra con marco musgo: 1 portada (el rótulo), 2 Para picar (Boquitas, Super gusticos,
+Cuatro páginas A4 en papel claro (crema, como la carta de La Gallera) con marco musgo: 1 portada (el rótulo), 2 Para picar (Boquitas, Super gusticos,
 Pollo y «Lo que más se pide»), 3 La cocina (Platos fuertes, Casados, Arroces, Sopas, Cortes), 4 Del fuego y del mar
 (Carne, Mariscos, la barra con la promo del chiliguaro, Adicionales y el QR para reservar por WhatsApp).
 El diseño está en herramientas/plantilla-impreso.html; los platos y precios salen de menu-datos.js y los datos del
@@ -116,7 +116,7 @@ Cada plato tiene un botón +. El pedido se guarda en el celular del cliente y se
 
 SIN SEÑAL (service worker)
 La página y la carta quedan guardadas en el celular después de la primera visita. Al publicar cambios grandes,
-subir el número de VERSION al inicio de sw.js (hoy maracaibo-v7 → maracaibo-v8) para que los celulares actualicen.
+subir el número de VERSION al inicio de sw.js (hoy maracaibo-v8 → maracaibo-v9) para que los celulares actualicen.
 
 PUBLICAR EN GITHUB PAGES
 Repositorio: https://github.com/Bar-Maracaibo/maracaibo  (rama main, carpeta raíz; Settings → Pages).
@@ -131,8 +131,9 @@ IDENTIDAD (distinta a la de La Gallera)
 Bar de noche, premium y sobrio, con un solo color de marca: el verde musgo del rótulo del bar.
 - Musgo solo en detalles: botones principales, la palabra en cursiva de cada titular, filtros activos y etiquetas.
   Oscuro: fondo #0c0d0a, texto #f2f0e7, musgo #a9bd7f. Claro: fondo #f3f1e9, texto #171913, musgo #4c5f2e.
-- Apariencia clara y oscura: sigue la del sistema; el bombillo de arriba la cambia (encendido = clara) y en el pie
-  de la portada se puede volver a «Automática». Vale para la portada y la carta.
+- Apariencia: clara por defecto, como La Gallera (pedido de los dueños). El bombillo de arriba la cambia
+  (encendido = clara) y en el pie de la portada se puede elegir Clara, Oscura o «Automática» (la del sistema).
+  Vale para la portada y la carta.
 - Letra: Instrument Serif para titulares (con cursiva para el énfasis) y la fuente del sistema para leer.
 - Un solo efecto grande: la declaración de «El bar» se enciende palabra por palabra al leer.
 - La Gallera usa morado, dorado, letra condensada en mayúsculas y cursiva manuscrita: no usar nada de eso aquí.
