@@ -95,7 +95,9 @@ Desde esta carpeta, con Python 3 y Pillow 11 o más nuevo (y reportlab para el P
 Instalar lo necesario una vez:  pip install pillow reportlab
 
 MENÚ IMPRESO
-Cuatro páginas A4 en papel claro (crema, como la carta de La Gallera) con marco musgo: 1 portada (el rótulo), 2 Para picar (Boquitas, Super gusticos,
+Cuatro páginas A4 en papel claro (crema, como la carta de La Gallera) con marco musgo. El texto de los platos
+va como en La Gallera: títulos en negrita y mayúsculas, platos en letra normal y precios en negrita color musgo.
+Páginas: 1 portada (el rótulo), 2 Para picar (Boquitas, Super gusticos,
 Pollo y «Lo que más se pide»), 3 La cocina (Platos fuertes, Casados, Arroces, Sopas, Cortes), 4 Del fuego y del mar
 (Carne, Mariscos, la barra con la promo del chiliguaro, Adicionales y el QR para reservar por WhatsApp).
 El diseño está en herramientas/plantilla-impreso.html; los platos y precios salen de menu-datos.js y los datos del
