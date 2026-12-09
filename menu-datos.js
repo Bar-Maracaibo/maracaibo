@@ -46,7 +46,7 @@ window.MENU = [
    { "n": "Palitos de queso", "p": 3000 },
    { "n": "Ensalada", "p": 2000 },
    { "n": "Taquitos mexicanos", "p": 2000 },
-   { "n": "Torta de huevo", "p": 2000 },
+   { "n": "Torta de huevo", "p": 3000 },
    { "n": "Puntas de lomo", "p": 2000 },
    { "n": "Chifrijolito", "p": 2000 }
   ]
